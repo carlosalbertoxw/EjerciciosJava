@@ -44,6 +44,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.6.1</version>
+                <configuration>
+                    <!-- Los archivos que escriben los ejercicios quedan en target/ -->
+                    <workingDirectory>${project.build.directory}</workingDirectory>
+                </configuration>
             </plugin>
             <!-- Permite ejecutar cualquier ejercicio:
                  ./mvnw exec:java -Dexec.mainClass=com.carlos.ejercicios.basico.HolaMundo -->

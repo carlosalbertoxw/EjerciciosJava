@@ -21,8 +21,8 @@ src/main/java/com/carlos/ejercicios/
 src/test/java/...      Pruebas automatizadas con JUnit
 ```
 
-Cada clase de ejemplo tiene su propio método `main`, así que puede ejecutarse de forma
-independiente.
+Cada ejercicio tiene su propio método `main`, así que puede ejecutarse de forma
+independiente. Cuando un ejercicio usa varias clases, abajo se indica cuál ejecutar.
 
 ## Ruta de aprendizaje
 
@@ -34,22 +34,23 @@ Primer contacto con la sintaxis: entrada/salida, tipos, operadores y control de 
 | 1 | `HolaMundo` | Imprimir por consola, con la sintaxis simplificada de Java 25 |
 | 2 | `TiposDeDatos` | Tipos primitivos y sus rangos |
 | 3 | `Operadores` | Operadores aritméticos, relacionales, lógicos, de asignación e incremento |
-| 4 | `IngresarImprimirDatos` | Leer datos del usuario (`Scanner`, `BufferedReader`, `JOptionPane`) |
+| 4 | `IngresarDatosScanner`, `IngresarDatosBufferedReader`, `IngresarDatosDialogos` | Tres formas de leer datos del usuario |
 | 5 | `SentenciaIfElse` | Condicional `if / else` |
 | 6 | `SentenciaSwitch` | Condicional `switch`, clásico y con flechas |
 | 7 | `CicloWhile` | Bucle `while` |
 | 8 | `CicloDoWhile` | Bucle `do-while` |
 | 9 | `CicloFor` | Bucle `for` (tabla de multiplicar) |
 
-> Los ejercicios 4–9 son interactivos: piden datos por consola. Solo el 4 puede abrir
-> diálogos gráficos, si eliges esa opción.
+> Los ejercicios 4–9 son interactivos: piden datos por consola. Solo
+> `IngresarDatosDialogos` abre ventanas.
 
 ### 02 · `poo` — Programación orientada a objetos
 Clases, encapsulamiento y los pilares de la POO.
 
-- `Clase`, `ModificadoresDeAcceso` — estructura de una clase y visibilidad (`public/protected/default/private`).
-- `herencia/` — `Persona`, `Alumno`, `DemoHerencia`: reutilización mediante herencia.
-- `polimorfismo/` — `Animal`, `Perro`, `Vaca`, `DemoPolimorfismo`: sobreescritura y polimorfismo.
+- `Clase` — estructura de una clase.
+- `ModificadoresDeAcceso`, `otropaquete/AccesoDesdeOtroPaquete` — visibilidad (`public/protected/default/private`) desde la propia clase y desde otro paquete.
+- `herencia/` — `Persona`, `Alumno`: reutilización mediante herencia. Ejecuta `DemoHerencia`.
+- `polimorfismo/` — `Animal`, `Perro`, `Vaca`: sobreescritura y polimorfismo. Ejecuta `DemoPolimorfismo`.
 
 ### 03 · `estructurasdedatos` — Estructuras de datos y algoritmos
 Desde el uso de la API de Java hasta implementaciones propias.
@@ -63,11 +64,16 @@ Desde el uso de la API de Java hasta implementaciones propias.
 - `ordenamiento/` — `BubbleSort`, `InsertionSort`, `SelectionSort`, `QuickSort`.
 
 ### 04 · `archivos` — Entrada/salida en archivos
-- `EscribirEnArchivoDeTexto`, `LeerArchivoDeTexto` — `Files`, `Path` y try-with-resources.
+- `EscribirEnArchivoDeTexto`, `LeerArchivoDeTexto` — `Files`, `Path` y try-with-resources. Ejecuta
+  primero el de escribir: crea `Texto.txt` (no versionado), que lee el otro.
 
 ### 05 · `patrones` — Patrones de diseño
-- `factory/`, `factory2/` — patrón **Factory** (versión de consola y versión con Swing).
-- `singleton/`, `singleton2/` — patrón **Singleton** (versión de consola con `enum` y versión con Swing).
+| Paquete | Patrón | Clase que se ejecuta |
+|---------|--------|----------------------|
+| `factory/` | **Factory** por consola | `DemoFactory` |
+| `factoryswing/` | **Factory** con una ventana Swing | `VentanaFiguras` |
+| `singleton/` | **Singleton** con `enum`, por consola | `DemoSingleton` |
+| `singletonswing/` | **Singleton** aplicado a una ventana Swing | `VentanaPrincipal` |
 
 ### 06 · `imagenes` — Procesamiento de imágenes
 - `RedimensionarImagen` — genera una miniatura conservando la proporción. Su `main` crea una
@@ -93,7 +99,8 @@ Desde el uso de la API de Java hasta implementaciones propias.
 
 En Windows usa `mvnw.cmd` en lugar de `./mvnw`.
 
-Compilar todo el proyecto y correr las pruebas:
+Compilar todo el proyecto y correr las pruebas, que también ejecutan todos los ejercicios
+de consola:
 
 ```bash
 ./mvnw clean verify

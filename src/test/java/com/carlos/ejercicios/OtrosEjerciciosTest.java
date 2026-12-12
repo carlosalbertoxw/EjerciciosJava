@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.carlos.ejercicios.imagenes.RedimensionarImagen;
-import com.carlos.ejercicios.patrones.factory.Circle;
-import com.carlos.ejercicios.patrones.factory.ShapeFactory;
+import com.carlos.ejercicios.patrones.factory.Circulo;
+import com.carlos.ejercicios.patrones.factory.FabricaDeFiguras;
 import com.carlos.ejercicios.patrones.singleton.Singleton;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -23,12 +23,12 @@ class OtrosEjerciciosTest {
 
     @Test
     void fabricaCreaLaFormaSinImportarMayusculas() {
-        assertInstanceOf(Circle.class, new ShapeFactory().getShape("circulo"));
+        assertInstanceOf(Circulo.class, new FabricaDeFiguras().crearFigura("circulo"));
     }
 
     @Test
     void fabricaRechazaFormasDesconocidas() {
-        assertThrows(IllegalArgumentException.class, () -> new ShapeFactory().getShape("hexagono"));
+        assertThrows(IllegalArgumentException.class, () -> new FabricaDeFiguras().crearFigura("hexagono"));
     }
 
     @Test

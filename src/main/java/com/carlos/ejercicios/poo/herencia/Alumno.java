@@ -8,7 +8,7 @@ package com.carlos.ejercicios.poo.herencia;
  */
 public class Alumno extends Persona {
 
-    private long numeroControl;
+    private final long numeroControl;
 
     public Alumno(String nombre, String apellido, int edad, long numeroControl) {
         super(nombre, apellido, edad);
@@ -17,10 +17,6 @@ public class Alumno extends Persona {
 
     public long getNumeroControl() {
         return numeroControl;
-    }
-
-    public void setNumeroControl(long numeroControl) {
-        this.numeroControl = numeroControl;
     }
 
     // Sobrescribe el método de Persona y reutiliza su resultado.

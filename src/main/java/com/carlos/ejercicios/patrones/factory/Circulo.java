@@ -1,14 +1,14 @@
 package com.carlos.ejercicios.patrones.factory;
 
 /**
- * Forma concreta (círculo) del patrón Factory; imprime su dibujo por consola.
+ * Figura concreta (círculo) del patrón Factory; imprime su dibujo por consola.
  *
  * @author Carlos
  */
-public class Circle implements Shape {
+public class Circulo implements Figura {
 
     @Override
-    public void draw() {
+    public void dibujar() {
         System.out.println("Dibujando un círculo");
     }
 }

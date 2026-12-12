@@ -1,14 +1,14 @@
 package com.carlos.ejercicios.patrones.factory;
 
 /**
- * Forma concreta (cuadrado) del patrón Factory; imprime su dibujo por consola.
+ * Figura concreta (cuadrado) del patrón Factory; imprime su dibujo por consola.
  *
  * @author Carlos
  */
-public class Square implements Shape {
+public class Cuadrado implements Figura {
 
     @Override
-    public void draw() {
+    public void dibujar() {
         System.out.println("Dibujando un cuadrado");
     }
 }

@@ -1,4 +1,4 @@
-package com.carlos.ejercicios.patrones.factory2;
+package com.carlos.ejercicios.patrones.factoryswing;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -12,42 +12,42 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 /**
- * Ventana Swing que aplica el patrón Factory: al elegir una forma en el combo,
- * usa {@link ShapeFactory} para crearla y la dibuja en el panel central.
+ * Ventana Swing que aplica el patrón Factory: al elegir una figura en el combo,
+ * usa {@link FabricaDeFiguras} para crearla y la dibuja en el panel central.
  *
  * @author Carlos
  */
-public class MainFrame extends JFrame {
+public class VentanaFiguras extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private static final String SIN_SELECCION = "Selecciona una opción";
 
     /**
-     * Panel que recuerda la forma actual. Swing vuelve a llamar a paintComponent
+     * Panel que recuerda la figura actual. Swing vuelve a llamar a paintComponent
      * cada vez que hace falta (al redimensionar, al restaurar...), por lo que el
      * dibujo nunca se pierde. Por eso no se dibuja con getGraphics().
      */
     private static class Lienzo extends JPanel {
 
         private static final long serialVersionUID = 1L;
-        private transient Shape forma;
+        private transient Figura figura;
 
-        private void mostrar(Shape nuevaForma) {
-            forma = nuevaForma;
+        private void mostrar(Figura nuevaFigura) {
+            figura = nuevaFigura;
             repaint();
         }
 
         @Override
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
-            if (forma != null) {
-                forma.draw(g);
+            if (figura != null) {
+                figura.dibujar(g);
             }
         }
     }
 
-    public MainFrame() {
-        setTitle("Dibujando formas con el factory pattern");
+    public VentanaFiguras() {
+        setTitle("Dibujando figuras con el patrón Factory");
         setSize(500, 500);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -59,16 +59,16 @@ public class MainFrame extends JFrame {
         JPanel panelInferior = new JPanel();
         panelInferior.setBackground(Color.WHITE);
         add(panelInferior, BorderLayout.SOUTH);
-        panelInferior.add(new JLabel("Forma"));
+        panelInferior.add(new JLabel("Figura"));
 
         JComboBox<String> combo = new JComboBox<>(
                 new String[] {SIN_SELECCION, "Rectangulo", "Cuadrado", "Circulo"});
-        ShapeFactory factory = new ShapeFactory();
+        FabricaDeFiguras fabrica = new FabricaDeFiguras();
         combo.addItemListener(evento -> {
             // Cada cambio avisa dos veces: al deseleccionar y al seleccionar.
             if (evento.getStateChange() == ItemEvent.SELECTED) {
                 String opcion = (String) evento.getItem();
-                lienzo.mostrar(opcion.equals(SIN_SELECCION) ? null : factory.getShape(opcion));
+                lienzo.mostrar(opcion.equals(SIN_SELECCION) ? null : fabrica.crearFigura(opcion));
             }
         });
         panelInferior.add(combo);
@@ -76,6 +76,6 @@ public class MainFrame extends JFrame {
 
     public static void main(String[] args) {
         // Toda interfaz Swing debe crearse en el hilo de eventos.
-        SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
+        SwingUtilities.invokeLater(() -> new VentanaFiguras().setVisible(true));
     }
 }

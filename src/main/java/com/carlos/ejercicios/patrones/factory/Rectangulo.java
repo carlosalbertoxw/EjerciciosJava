@@ -1,14 +1,14 @@
 package com.carlos.ejercicios.patrones.factory;
 
 /**
- * Forma concreta (rectángulo) del patrón Factory; imprime su dibujo por consola.
+ * Figura concreta (rectángulo) del patrón Factory; imprime su dibujo por consola.
  *
  * @author Carlos
  */
-public class Rectangle implements Shape {
+public class Rectangulo implements Figura {
 
     @Override
-    public void draw() {
+    public void dibujar() {
         System.out.println("Dibujando un rectángulo");
     }
 }

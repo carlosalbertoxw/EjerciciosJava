@@ -1,3 +1,4 @@
 * text=auto eol=lf
-# Los scripts de Windows necesitan CRLF
-*.cmd text eol=crlf
+# Los scripts de Windows necesitan CRLF. Se guardan tal cual (-text): Dependabot
+# sube mvnw.cmd con CRLF, y con eol=crlf Git lo marcaba como modificado
+*.cmd -text
